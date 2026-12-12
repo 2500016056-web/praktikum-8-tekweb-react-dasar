@@ -1,0 +1,115 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/epilogue';
+@import 'tailwindcss';
+
+/*
+  Arah visual: Organic. Latar sage, kartu pasir, aksen moss.
+  Terakota hanya untuk coretan tugas selesai, rust untuk aksi hapus dan error.
+*/
+@theme {
+  --font-sans: 'Epilogue Variable', 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  --color-sage: #8b9d83;
+  --color-sand: #e8dcc7;
+  --color-oat: #d4b895;
+  --color-moss: #606c38;
+  --color-moss-deep: #4a5429;
+  --color-moss-night: #3a4220;
+  --color-terracotta: #c66b3d;
+  --color-rust: #a63d2a;
+  --color-rust-deep: #85301f;
+  --color-ink: #2b2e1f;
+  --color-ink-soft: #5a5a43;
+
+  --shadow-soft: 0 1px 2px rgb(43 46 31 / 0.08), 0 8px 24px -12px rgb(43 46 31 / 0.35);
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-sage font-sans text-ink antialiased;
+  }
+
+  /* Grain 3% di atas seluruh halaman */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  button:not(:disabled),
+  label[for],
+  input[type='checkbox'] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Checkbox bulat. Area ketuk 44px, lingkaran terlihat 22px. */
+  .check {
+    appearance: none;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: 999px;
+    transition: background-image 300ms ease;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='10.25' fill='none' stroke='%234a5429' stroke-width='1.75'/%3E%3C/svg%3E")
+      center / 44px 44px no-repeat;
+  }
+
+  .check:not(:checked):hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='10.25' fill='%23d4b895' stroke='%234a5429' stroke-width='1.75'/%3E%3C/svg%3E");
+  }
+
+  .check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='11' fill='%234a5429'/%3E%3Cpath d='M17 22.4l3.4 3.4 6.6-7' fill='none' stroke='%23e8dcc7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  .check:focus-visible {
+    outline: 2px solid var(--color-moss-deep);
+    outline-offset: -2px;
+  }
+
+  /* Coretan terakota yang tergores dari kiri ke kanan, ikut patah di teks multi-baris */
+  .strike {
+    background-image: linear-gradient(var(--color-terracotta), var(--color-terracotta));
+    background-repeat: no-repeat;
+    background-position: 0 58%;
+    background-size: 0% 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition:
+      background-size 450ms cubic-bezier(0.65, 0, 0.35, 1),
+      color 300ms ease;
+  }
+
+  .strike[data-done='true'] {
+    background-size: 100% 3px;
+    color: var(--color-ink-soft);
+  }
+
+  .item-enter {
+    animation: item-enter 400ms ease both;
+  }
+}
+
+@keyframes item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
